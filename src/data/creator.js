@@ -8,7 +8,7 @@ export const CREATOR = {
   email: "irfan@hellomyrova.com",
   whatsappRaw: "919541462129",
   whatsappDisplay: "+91 95414 62129",
-  githubOwner: "irfanmalik954141-oss",
+  githubOwner: "irfanahmed-dev",
   githubRepo: "dukaan-showcase",
-  pagesBaseUrl: "https://irfanmalik954141-oss.github.io/dukaan-showcase",
+  pagesBaseUrl: "https://irfanahmed-dev.github.io/dukaan-showcase",
 };
