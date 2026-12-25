@@ -347,6 +347,7 @@ export default function DemoPage() {
                     <option>Morning (10 AM – 1 PM)</option>
                     <option>Afternoon (1 PM – 5 PM)</option>
                     <option>Evening (5 PM – 8:30 PM)</option>
+                    <option>Late Evening (8:30 PM – 11 PM)</option>
                   </select>
                 </div>
               </div>
@@ -501,6 +502,15 @@ export default function DemoPage() {
                 Phone: <a href={`tel:+${business.phoneRaw}`}>{business.phoneDisplay}</a>
                 <br />
                 Email: <a href={`mailto:${business.email}`}>{business.email}</a>
+                {business.instagram && (
+                  <>
+                    <br />
+                    Instagram:{" "}
+                    <a href={business.instagram} target="_blank" rel="noreferrer">
+                      {business.instagramHandle || "Follow"}
+                    </a>
+                  </>
+                )}
               </p>
             </div>
           </div>

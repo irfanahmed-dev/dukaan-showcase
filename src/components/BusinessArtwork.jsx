@@ -3,6 +3,29 @@ export default function BusinessArtwork({ variant, business }) {
   const accent = business.theme.accent;
 
   const visuals = {
+    q8salon: (
+      <svg viewBox="0 0 320 220" className="art-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="q8Gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#F8E29C" />
+            <stop offset="50%" stopColor="#D4AF37" />
+            <stop offset="100%" stopColor="#9A761E" />
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="288" height="188" rx="22" fill="rgba(255,255,255,0.05)" stroke="rgba(212,175,55,0.32)" />
+        <circle cx="160" cy="100" r="64" fill="#0B0907" stroke="url(#q8Gold)" strokeWidth="2.8" />
+        <circle cx="160" cy="100" r="56" fill="none" stroke="rgba(212,175,55,0.35)" strokeWidth="1" strokeDasharray="3 3" />
+        <text x="160" y="106" textAnchor="middle" fill="url(#q8Gold)" fontSize="34" fontWeight="800" fontFamily="serif">
+          Q8
+        </text>
+        <text x="160" y="132" textAnchor="middle" fill="#F5E6B8" fontSize="8.5" fontWeight="700" letterSpacing="2">
+          UNISEX SALON
+        </text>
+        <text x="160" y="186" textAnchor="middle" fill="rgba(255,255,255,0.82)" fontSize="9.5" fontWeight="700" letterSpacing="1.6">
+          CURLS • HIGHLIGHTS • NAILS • BRIDAL
+        </text>
+      </svg>
+    ),
     salon: (
       <svg viewBox="0 0 320 220" className="art-svg" aria-hidden="true">
         <defs>
