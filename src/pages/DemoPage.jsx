@@ -1,12 +1,28 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Phone, Share2, MessageSquareText } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  ArrowLeft,
+  Phone,
+  Share2,
+  MessageSquareText,
+  MapPin,
+  ChevronDown,
+  Star,
+  Check,
+  X as XIcon,
+  Sparkles,
+  MessageCircle,
+} from "lucide-react";
 import { toast } from "sonner";
 import { BUSINESSES } from "@/data/businesses";
+import { CREATOR } from "@/data/creator";
+import { MyrovaLogo } from "@/components/MyrovaMark";
+import BusinessArtwork from "@/components/BusinessArtwork";
 import WhatsAppCart from "@/components/WhatsAppCart";
 import PitchDrawer from "@/components/PitchDrawer";
 
-/** Interactive standalone-style business demo page rendered dynamically per business slug. */
+/** Pro-level multi-section business website demo crafted by Irfan Ahmed (Myrova Studio). */
 export default function DemoPage() {
   const { slug } = useParams();
   const business = BUSINESSES.find((b) => b.slug === slug) || BUSINESSES[0];
@@ -15,8 +31,8 @@ export default function DemoPage() {
   const [searchItem, setSearchItem] = useState("");
   const [cart, setCart] = useState({});
   const [pitchOpen, setPitchOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState(0);
 
-  // Booking state for Salon & Diagnostics demos
   const [bkService, setBkService] = useState(
     `${business.items[0].name} (₹${business.items[0].price})`
   );
@@ -31,6 +47,7 @@ export default function DemoPage() {
     setSearchItem("");
     setCart({});
     setPitchOpen(false);
+    setOpenFaq(0);
     setBkService(`${business.items[0].name} (₹${business.items[0].price})`);
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [business]);
@@ -92,13 +109,17 @@ export default function DemoPage() {
   const copyShareUrl = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      toast.success("Demo link copied! Ready to share on WhatsApp.");
+      toast.success("Demo link copied! Ready to send on WhatsApp.");
     } catch {
       toast.info("Copy URL from your browser address bar.");
     }
   };
 
   const primaryPhone = business.phoneDisplay.split("/")[0].trim();
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${business.name}, ${business.address}`
+  )}`;
+  const approveWebsiteMsg = `Hi ${CREATOR.name}! I checked the ${business.name} demo you built (${business.domainIdea}). Let's talk about launching this live for my shop.`;
 
   return (
     <div
@@ -119,8 +140,8 @@ export default function DemoPage() {
           <Link className="demo-back" to="/">
             <ArrowLeft size={14} /> All 5 Demos
           </Link>
-          <span>
-            <strong>DEMO PREVIEW</strong> for {business.name} ({business.city})
+          <span className="creator-pill-top">
+            <Sparkles size={12} /> Demo by <strong>{CREATOR.name}</strong> ({CREATOR.studio})
           </span>
         </div>
         <div className="demo-topbar-actions">
@@ -160,7 +181,12 @@ export default function DemoPage() {
       </nav>
 
       <section className="site-hero">
-        <div className="site-hero-inner">
+        <motion.div
+          className="site-hero-inner"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+        >
           <div>
             <span className="hero-chip">{business.heroBadge}</span>
             <h1>{business.name}</h1>
@@ -174,26 +200,20 @@ export default function DemoPage() {
               </a>
             </div>
           </div>
-          <div className="hero-glass">
-            <div className="glass-row">
-              <span>Direct Ordering / Booking</span>
-              <strong>WhatsApp Ready</strong>
-            </div>
-            <div className="glass-row">
-              <span>Aggregator Fee</span>
-              <strong>₹0 (0%)</strong>
-            </div>
-            <div className="glass-row">
-              <span>Timings</span>
-              <strong>{business.hours}</strong>
-            </div>
-            <div className="glass-row">
-              <span>Phone</span>
-              <strong>{primaryPhone}</strong>
-            </div>
-          </div>
-        </div>
+
+          <BusinessArtwork variant={business.artVariant} business={business} />
+        </motion.div>
       </section>
+
+      <div className="trust-marquee" aria-label="Store highlights">
+        <div className="marquee-track">
+          {[...business.marqueeItems, ...business.marqueeItems].map((item, i) => (
+            <span className="marquee-item" key={`${item}-${i}`}>
+              <span className="marquee-dot">✦</span> {item}
+            </span>
+          ))}
+        </div>
+      </div>
 
       <main className="site-main">
         <section className="highlights-grid">
@@ -218,13 +238,7 @@ export default function DemoPage() {
                 placeholder="Filter items..."
                 value={searchItem}
                 onChange={(e) => setSearchItem(e.target.value)}
-                style={{
-                  padding: "7px 12px",
-                  borderRadius: "999px",
-                  border: "1px solid rgba(0,0,0,0.14)",
-                  fontSize: "13px",
-                  background: "#fff",
-                }}
+                className="catalog-search"
               />
               {business.categories.map((cat) => (
                 <button
@@ -377,6 +391,88 @@ export default function DemoPage() {
           </section>
         )}
 
+        <section className="compare-section">
+          <div className="compare-head">
+            <span className="eyebrow-sm">Why Upgrade Your Dukaan Online</span>
+            <h2>Before vs After This Custom Website</h2>
+          </div>
+          <div className="compare-grid">
+            <div className="compare-card before">
+              <h3>Before (Current Setup)</h3>
+              <ul>
+                {business.beforeAfter.before.map((item) => (
+                  <li key={item}>
+                    <XIcon size={15} /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="compare-card after">
+              <h3>After (Built by {CREATOR.studio})</h3>
+              <ul>
+                {business.beforeAfter.after.map((item) => (
+                  <li key={item}>
+                    <Check size={15} /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="reviews-section">
+          <div className="compare-head">
+            <span className="eyebrow-sm">Sample Customer Reviews Layout</span>
+            <h2>Trusted by {business.city} Regulars</h2>
+          </div>
+          <div className="reviews-grid">
+            {business.sampleReviews.map((rev) => (
+              <div className="review-card" key={rev.author}>
+                <div className="stars" aria-label="5 stars">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <Star key={n} size={14} fill="currentColor" />
+                  ))}
+                </div>
+                <p>“{rev.text}”</p>
+                <div className="review-meta">
+                  <strong>{rev.author}</strong> • <span>{rev.tag}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="faq-section">
+          <div className="compare-head">
+            <span className="eyebrow-sm">Customer Questions</span>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <div className="faq-list">
+            {business.faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div className="faq-item" key={faq.q}>
+                  <button
+                    type="button"
+                    className="faq-q"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                  >
+                    <span>{faq.q}</span>
+                    <ChevronDown
+                      size={18}
+                      style={{
+                        transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                        transition: "transform 0.2s ease",
+                      }}
+                    />
+                  </button>
+                  {isOpen && <p className="faq-a">{faq.a}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         <footer className="site-footer">
           <div className="footer-grid">
             <div>
@@ -386,6 +482,14 @@ export default function DemoPage() {
                 <br />
                 {business.address}
               </p>
+              <a
+                className="maps-link"
+                href={mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MapPin size={14} /> Open in Google Maps →
+              </a>
             </div>
             <div>
               <h4>Hours</h4>
@@ -401,6 +505,31 @@ export default function DemoPage() {
             </div>
           </div>
         </footer>
+
+        <section className="creator-banner">
+          <div className="creator-banner-left">
+            <MyrovaLogo compact />
+            <div>
+              <strong>
+                Demo Website Designed &amp; Engineered by {CREATOR.name}
+              </strong>
+              <p>
+                Want this customized with your real shop photos, menu &amp;{" "}
+                <code>{business.domainIdea}</code> domain?
+              </p>
+            </div>
+          </div>
+          <a
+            className="creator-cta-btn"
+            target="_blank"
+            rel="noreferrer"
+            href={`https://wa.me/${CREATOR.whatsappRaw}?text=${encodeURIComponent(
+              approveWebsiteMsg
+            )}`}
+          >
+            <MessageCircle size={16} /> Launch This with {CREATOR.name}
+          </a>
+        </section>
       </main>
 
       {business.mode === "catalog" && (

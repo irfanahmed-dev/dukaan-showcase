@@ -1,6 +1,8 @@
 export const BUSINESSES = [
   {
     slug: "mumbai-hair-salon",
+    artVariant: "salon",
+    domainIdea: "mumbaihairsalon.in",
     name: "Mumbai Hair Salon",
     tagline: "Precision Cuts, Moroccan Keratin & Bridal Styling in Andheri West",
     category: "Salon & Grooming",
@@ -20,21 +22,40 @@ export const BUSINESSES = [
       "Customers must exit Instagram to a generic third-party DINGG page instead of a branded salon experience.",
       "No dedicated rate card, bridal package showcase, or direct WhatsApp slot booking.",
     ],
+    beforeAfter: {
+      before: [
+        "Generic DINGG booking redirect",
+        "No Google-indexed rate card",
+        "Clients DM repeatedly for prices",
+      ],
+      after: [
+        "Branded mumbaihairsalon.in storefront",
+        "Transparent service & bridal packages",
+        "1-tap WhatsApp appointment confirmation",
+      ],
+    },
     pitchHinglish:
-      "Namaste! Main Mumbai Hair Salon, Andheri West ke liye call kar raha tha. Maine dekha aap log Instagram aur Dingg use karte hain, lekin aapki apni branded website nahi hai. Maine aapke salon ke liye ek complete demo web app banaya hai jahan customers rate card dekh kar seedhe aapke WhatsApp par slot book kar sakte hain — 0% commission ke saath. Kya main aapko live demo link bhejoon?",
+      "Namaste! Main Irfan bol raha hoon Myrova Studio se. Maine Mumbai Hair Salon, Andheri West ke liye ek ready pro website demo banaya hai. Abhi aap log sirf Instagram aur Dingg link use karte hain, jisse Google Search par apna brand page miss ho raha hai. Is demo mein aapka rate card, bridal packages aur seedha WhatsApp slot booking ready hai — 0% commission. Kya main aapko live link bhejoon?",
     mode: "booking",
     theme: {
-      primary: "#1C1714",
+      primary: "#181310",
       accent: "#C89D54",
       accentSoft: "#F6EFE2",
-      bg: "#FAF8F5",
+      bg: "#FAF7F2",
       surface: "#FFFFFF",
-      text: "#1F1D1B",
-      muted: "#6E675F",
-      heroGradient: "linear-gradient(135deg, #191411 0%, #3A2C22 55%, #614730 100%)",
+      text: "#1C1917",
+      muted: "#6B645C",
+      heroGradient: "linear-gradient(135deg, #14100E 0%, #2F231B 55%, #563E28 100%)",
     },
     heroBadge: "Andheri West, Mumbai • Hair & Bridal Studio",
     ctaLabel: "Book Salon Slot",
+    marqueeItems: [
+      "Andheri West Studio",
+      "0% Booking Commission",
+      "Moroccan Keratin Specialists",
+      "Bridal & Groom Lounge",
+      "Instant WhatsApp Slots",
+    ],
     highlights: [
       {
         title: "Direct WhatsApp Booking",
@@ -101,9 +122,37 @@ export const BUSINESSES = [
         badge: "",
       },
     ],
+    sampleReviews: [
+      {
+        author: "Aarav Mehta",
+        tag: "Andheri West",
+        text: "Booked keratin and haircut slot in 20 seconds without downloading any app. Zero waiting at the salon.",
+      },
+      {
+        author: "Neha Kapoor",
+        tag: "Lokhandwala",
+        text: "Seeing clear package prices upfront made choosing bridal hair & makeup super easy.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do I have to pay online to book a salon slot?",
+        a: "No advance gateway fee — confirm your slot on WhatsApp and pay directly at the salon after your service.",
+      },
+      {
+        q: "Are bridal and pre-bridal trial sessions available?",
+        a: "Yes, you can select Bridal & Groom and mention your event date in the booking notes.",
+      },
+      {
+        q: "What are the daily salon timings in Andheri West?",
+        a: "Open every day from 10:00 AM to 9:30 PM at Ravi Raj Oberoi Complex, Vastu Lane.",
+      },
+    ],
   },
   {
     slug: "queens-boutique-11",
+    artVariant: "boutique",
+    domainIdea: "queensboutique11.in",
     name: "Queens Boutique 11",
     tagline: "Curated Pakistani Suits, Festive Formals & Designer Ethnic Wear",
     category: "Boutique & Ethnic Wear",
@@ -123,21 +172,40 @@ export const BUSINESSES = [
       "Shoppers constantly message asking 'Price kya hai?' and 'Size available hai?', consuming staff hours.",
       "No shareable online lookbook link for outstation & festive repeat buyers.",
     ],
+    beforeAfter: {
+      before: [
+        "Static NFC vCard image only",
+        "Sending 30+ suit photos manually",
+        "Repeated 'PP / Price please?' DMs",
+      ],
+      after: [
+        "Filterable Pakistani & Festive catalog",
+        "Upfront pricing & fabric details",
+        "One-tap WhatsApp Order Bag",
+      ],
+    },
     pitchHinglish:
-      "Hello! Main Queens Boutique 11, Masjid Bandar ke liye call kar raha tha. Maine dekha abhi aap log NFC card aur WhatsApp photos ke through orders lete hain, jisme har customer ko baar-baar price aur size batana padta hai. Maine aapke boutique ke liye ek online lookbook storefront demo banaya hai jahan customer suits filter karke seedhe WhatsApp par ready order bhej sakte hain. Kya main aapko dikha sakta hoon?",
+      "Hello! Main Irfan bol raha hoon Myrova Studio se. Maine Masjid Bandar mein Queens Boutique 11 ke liye ek online lookbook storefront demo banaya hai. Abhi aap NFC card aur WhatsApp chats par photos bhej kar orders handle karte hain — is website par customers price, fabric aur category filter karke seedhe ready order bag aapke WhatsApp par bhej sakte hain. Demo link share karoon?",
     mode: "catalog",
     theme: {
-      primary: "#0F3D33",
+      primary: "#0D382E",
       accent: "#C99A49",
-      accentSoft: "#F4EFE6",
-      bg: "#FBF9F6",
+      accentSoft: "#F3EDE2",
+      bg: "#FBF9F5",
       surface: "#FFFFFF",
-      text: "#172521",
-      muted: "#5C6D67",
-      heroGradient: "linear-gradient(135deg, #0D332B 0%, #174E42 60%, #246353 100%)",
+      text: "#14241F",
+      muted: "#5A6B65",
+      heroGradient: "linear-gradient(135deg, #092922 0%, #13473C 55%, #206151 100%)",
     },
     heroBadge: "Masjid Bandar, Mumbai • Ethnic Couture",
     ctaLabel: "Browse Collection",
+    marqueeItems: [
+      "Pakistani Chiffon & Lawn",
+      "Festive & Nikah Couture",
+      "Pan-India Dispatch",
+      "Direct Boutique WhatsApp",
+      "Masjid Bandar Showroom",
+    ],
     highlights: [
       {
         title: "24/7 Digital Lookbook",
@@ -204,9 +272,37 @@ export const BUSINESSES = [
         badge: "Limited",
       },
     ],
+    sampleReviews: [
+      {
+        author: "Zoya Khan",
+        tag: "South Mumbai",
+        text: "Loved browsing all festive suits with clear prices in one place and sending my order straight on WhatsApp.",
+      },
+      {
+        author: "Farah Siddiqui",
+        tag: "Pune",
+        text: "Outstation ordering is so smooth now — no waiting for reply just to know the suit rate.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Are both unstitched and custom-stitched options available?",
+        a: "Yes! Mention your preferred size or stitching request in your WhatsApp order note.",
+      },
+      {
+        q: "Do you ship outside Mumbai?",
+        a: "Yes, courier dispatch is available across Mumbai and major Indian cities after WhatsApp confirmation.",
+      },
+      {
+        q: "Can I visit the Masjid Bandar showroom directly?",
+        a: "Yes, open 11:00 AM – 9:30 PM at Naseem Building, Attar Gulli, Masjid Bandar.",
+      },
+    ],
   },
   {
     slug: "cafe-time-uran",
+    artVariant: "cafe",
+    domainIdea: "cafetimeuran.in",
     name: "Cafe Time",
     tagline: "Budget-Friendly Meals, Loaded Shakes & Quick Bites in Uran",
     category: "Cafe & Fast Food",
@@ -226,21 +322,40 @@ export const BUSINESSES = [
       "Third-party food aggregator commissions eat 25–30% margin per neighborhood order.",
       "No direct WhatsApp takeaway / table ordering link for college & regular crowd.",
     ],
+    beforeAfter: {
+      before: [
+        "Scrolling Instagram posts for menu",
+        "25–30% delivery app commissions",
+        "No QR table / takeaway cart",
+      ],
+      after: [
+        "Instant QR & link-in-bio menu",
+        "0% commission direct WhatsApp bag",
+        "Built-in combo deals & upsells",
+      ],
+    },
     pitchHinglish:
-      "Hello! Main 'Cafe Time' Uran ke liye baat kar raha hoon. Maine dekha aap Instagram aur Facebook par kaafi active hain, lekin aapka apna QR digital menu aur direct ordering app nahi hai. Maine Cafe Time ke liye ek live menu demo banaya hai jahan customer bina kisi commission ke seedhe aapke WhatsApp par order bhej sakta hai. Kya main aapko preview link share karoon?",
+      "Hello! Main Irfan bol raha hoon Myrova Studio se. Maine Cafe Time, Uran ke liye ek QR digital menu aur direct ordering website demo banaya hai. Abhi Instagram aur Facebook par purani posts scroll karni padti hain, aur delivery apps par commission kat-ta hai — is website par customers 0% fee ke saath seedhe WhatsApp par order bhej sakte hain. Kya main preview bhejoon?",
     mode: "catalog",
     theme: {
-      primary: "#3B2314",
+      primary: "#361F12",
       accent: "#E07A2B",
-      accentSoft: "#FFF2E6",
-      bg: "#FDF9F5",
+      accentSoft: "#FFF0E2",
+      bg: "#FDF8F3",
       surface: "#FFFFFF",
-      text: "#261810",
-      muted: "#7A6254",
-      heroGradient: "linear-gradient(135deg, #2D190E 0%, #56301B 60%, #8A4B23 100%)",
+      text: "#24160E",
+      muted: "#755D50",
+      heroGradient: "linear-gradient(135deg, #27150B 0%, #4E2B17 55%, #82441F 100%)",
     },
     heroBadge: "Uran, Navi Mumbai • Eat Any Time",
     ctaLabel: "Order Direct (0% Fee)",
+    marqueeItems: [
+      "0% Delivery App Commission",
+      "QR Table Menu Ready",
+      "Belgian Thick Shakes",
+      "Fresh Grilled Burgers",
+      "Uran Local Favorite",
+    ],
     highlights: [
       {
         title: "Instant QR Table Menu",
@@ -248,7 +363,7 @@ export const BUSINESSES = [
       },
       {
         title: "Zero Commission Ordering",
-        desc: "Save 25–30% aggregator commission on neighborhood takeaway & delivery.",
+        desc: "Save 25–30% aggregator commission on neighborhood pickup & delivery.",
       },
       {
         title: "Combo Upsells Built-In",
@@ -307,9 +422,37 @@ export const BUSINESSES = [
         badge: "Save ₹40",
       },
     ],
+    sampleReviews: [
+      {
+        author: "Rohan Patil",
+        tag: "Uran",
+        text: "Direct WhatsApp takeaway order is way faster and cheaper than paying extra charges on food apps.",
+      },
+      {
+        author: "Sneha Naik",
+        tag: "Shreeraj Nagar",
+        text: "Clean menu with combos right on top — Belgian chocolate shake + loaded fries is our go-to.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is takeaway pickup available directly from the website?",
+        a: "Yes, add items to your basket, enter 'Store Pickup' as mode, and send directly on WhatsApp.",
+      },
+      {
+        q: "Are there any extra platform or packaging surcharges?",
+        a: "Zero third-party commission — you pay exact cafe menu prices.",
+      },
+      {
+        q: "What are Cafe Time's opening hours?",
+        a: "Open daily from 11:00 AM to 11:00 PM at Kaamtha Rd, Shreeraj Nagar, Uran.",
+      },
+    ],
   },
   {
     slug: "wellbeing-organic",
+    artVariant: "organic",
+    domainIdea: "wellbeingorganichyd.in",
     name: "Wellbeing Organic",
     tagline: "Pure Vedic Desi Ghee, Certified Organic Staples & Natural Wellness",
     category: "Organic Kirana & Grocery",
@@ -328,21 +471,40 @@ export const BUSINESSES = [
       "No branded storefront highlighting purity (Vedic bilona ghee, Bhimseni camphor, organic staples).",
       "Monthly repeat kirana reorders take manual chat back-and-forth instead of a 30-second cart checkout.",
     ],
+    beforeAfter: {
+      before: [
+        "Hidden inside WhatsApp catalog",
+        "Manual monthly list typing in chat",
+        "No origin/purity storytelling page",
+      ],
+      after: [
+        "Google-ready organic storefront",
+        "30-second repeat grocery basket",
+        "Clear purity badges & store hours",
+      ],
+    },
     pitchHinglish:
-      "Namaste! Main Hyderabad mein Wellbeing Organic store ke liye call kar raha tha. Maine dekha aapka Vedic Ghee, Haldi aur Bhimseni Camphor abhi WhatsApp catalog aur Justdial par hai, lekin aapki khud ki online dukaan website nahi hai. Maine aapke real products ke saath ek organic storefront demo banaya hai jahan families 30 seconds mein monthly grocery list WhatsApp par bhej sakti hain. Kya main link share karoon?",
+      "Namaste! Main Irfan bol raha hoon Myrova Studio, Hyderabad se. Maine Kavadiguda mein Wellbeing Organic store ke liye ek complete organic storefront demo banaya hai. Aapke real products — Vedic Ghee, Haldi aur Bhimseni Camphor — ke saath families 30 seconds mein monthly grocery list WhatsApp par order kar sakti hain. Kya main link share karoon?",
     mode: "catalog",
     theme: {
-      primary: "#244D36",
+      primary: "#1F4530",
       accent: "#D4882A",
-      accentSoft: "#F3F6EC",
-      bg: "#F9FAF5",
+      accentSoft: "#EFF3E6",
+      bg: "#F8FAF4",
       surface: "#FFFFFF",
-      text: "#1A2920",
-      muted: "#5C6D62",
-      heroGradient: "linear-gradient(135deg, #1B3B29 0%, #2C5C40 60%, #447856 100%)",
+      text: "#18261E",
+      muted: "#596A5F",
+      heroGradient: "linear-gradient(135deg, #173424 0%, #27533A 55%, #3E704F 100%)",
     },
     heroBadge: "Kavadiguda, Hyderabad • Open 7 AM – 9 PM Daily",
     ctaLabel: "Shop Organic Basket",
+    marqueeItems: [
+      "A2 Vedic Bilona Ghee",
+      "Certified Organic Haldi",
+      "100% Pure Bhimseni Camphor",
+      "Open 7 AM – 9 PM Daily",
+      "Kavadiguda, Hyderabad",
+    ],
     highlights: [
       {
         title: "Purity & Origin Story",
@@ -409,9 +571,37 @@ export const BUSINESSES = [
         badge: "Wood Pressed",
       },
     ],
+    sampleReviews: [
+      {
+        author: "Lakshmi Reddy",
+        tag: "Secunderabad",
+        text: "Our monthly ghee, haldi, and unpolished dal reorder takes under a minute on WhatsApp now.",
+      },
+      {
+        author: "Sandeep Rao",
+        tag: "Kavadiguda",
+        text: "Seeing pure Bhimseni camphor and wood-pressed oil clearly listed builds genuine trust.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is your Vedic Desi Ghee made from curd/yogurt (Bilona)?",
+        a: "Yes, traditional yogurt-churned Vedic ghee in hygienic glass jars.",
+      },
+      {
+        q: "Can we place bulk or monthly family grocery orders?",
+        a: "Yes, add any quantity to your basket and send directly on WhatsApp for store pickup or local delivery.",
+      },
+      {
+        q: "What are the Kavadiguda store hours?",
+        a: "Open all 7 days a week from 7:00 AM to 9:00 PM.",
+      },
+    ],
   },
   {
     slug: "sanjeevni-diagnostics",
+    artVariant: "clinic",
+    domainIdea: "sanjeevnimedicare.in",
     name: "Sanjeevni Diagnostics & Medicare Centre",
     tagline: "Trusted Pathology Tests, Health Checkups & Home Sample Collection",
     category: "Diagnostics & Clinic",
@@ -427,21 +617,40 @@ export const BUSINESSES = [
       "No online health checkup packages menu or Home Sample Collection booking form.",
       "No direct clinic portal to share timings, test prep notes, or WhatsApp report assistance.",
     ],
+    beforeAfter: {
+      before: [
+        "Justdial page with competitor ads",
+        "No health package rate display",
+        "No online home-visit booking form",
+      ],
+      after: [
+        "Independent clinic portal & SEO",
+        "Clear master checkup bundles",
+        "20-sec WhatsApp home sample form",
+      ],
+    },
     pitchHinglish:
-      "Namaste! Main Sanjeevni Diagnostics & Medicare Centre, Karkardooma ke liye call kar raha tha. Maine dekha aapka centre abhi sirf Justdial par listed hai, jahan patients ko competitors ke ads bhi dikhte hain. Maine aapke liye ek clean clinic website demo banaya hai jahan patients full-body checkup packages dekh kar seedhe Home Sample Collection WhatsApp par book kar sakte hain. Kya main aapko demo bhejoon?",
+      "Namaste! Main Irfan bol raha hoon Myrova Studio se. Maine Karkardooma mein Sanjeevni Diagnostics & Medicare Centre ke liye ek clean clinic website demo banaya hai. Abhi aapka centre sirf Justdial par hai jahan patients ko competitors ke ads dikhte hain — is portal par patients health packages dekh kar seedhe Home Sample Collection WhatsApp par book kar sakte hain. Demo link bhejoon?",
     mode: "booking",
     theme: {
-      primary: "#0E4B5A",
+      primary: "#0B4352",
       accent: "#169873",
-      accentSoft: "#E9F7F3",
-      bg: "#F6FAFB",
+      accentSoft: "#E8F6F2",
+      bg: "#F5FAFB",
       surface: "#FFFFFF",
-      text: "#12262D",
-      muted: "#566C73",
-      heroGradient: "linear-gradient(135deg, #0A3743 0%, #105566 60%, #15777A 100%)",
+      text: "#10242B",
+      muted: "#546B72",
+      heroGradient: "linear-gradient(135deg, #08323D 0%, #0E4E5E 55%, #147577 100%)",
     },
     heroBadge: "Karkardooma, Shahdara, Delhi • Patient-First Care",
     ctaLabel: "Book Test / Home Visit",
+    marqueeItems: [
+      "Home Sample Collection",
+      "Same-Day WhatsApp Reports",
+      "65+ Parameter Checkups",
+      "Karkardooma & Shahdara",
+      "Zero Aggregator Ads",
+    ],
     highlights: [
       {
         title: "Home Sample Collection",
@@ -506,6 +715,32 @@ export const BUSINESSES = [
         unit: "In-Clinic Visit",
         desc: "Same-day doctor review of lab reports and personalized care plan.",
         badge: "",
+      },
+    ],
+    sampleReviews: [
+      {
+        author: "Vikram Verma",
+        tag: "Karkardooma",
+        text: "Booked my parents' morning home blood test via WhatsApp in under a minute and got digital reports the same evening.",
+      },
+      {
+        author: "Priya Gupta",
+        tag: "Shahdara",
+        text: "Clear pricing on the Master Health Checkup saved multiple phone calls.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is fasting required before a Master Health Checkup?",
+        a: "Yes, 8–10 hours overnight fasting (water allowed) is recommended for accurate lipid and sugar readings.",
+      },
+      {
+        q: "Do you offer morning home sample collection in Shahdara/Karkardooma?",
+        a: "Yes, choose Morning slot in the form and add your home address in Notes.",
+      },
+      {
+        q: "How do patients receive test reports?",
+        a: "Digital PDF reports are shared directly on WhatsApp or collected in person at the centre.",
       },
     ],
   },

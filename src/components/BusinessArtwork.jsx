@@ -1,0 +1,96 @@
+/** Bespoke inline SVG editorial artwork tailored to each business vertical. */
+export default function BusinessArtwork({ variant, business }) {
+  const accent = business.theme.accent;
+
+  const visuals = {
+    salon: (
+      <svg viewBox="0 0 320 220" className="art-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="salonGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#F4D392" />
+            <stop offset="100%" stopColor="#B88332" />
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="288" height="188" rx="22" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" />
+        <rect x="96" y="28" width="128" height="164" rx="64" fill="rgba(200,157,84,0.12)" stroke="url(#salonGold)" strokeWidth="2.5" />
+        <circle cx="136" cy="128" r="18" fill="none" stroke="url(#salonGold)" strokeWidth="3" />
+        <circle cx="184" cy="128" r="18" fill="none" stroke="url(#salonGold)" strokeWidth="3" />
+        <path d="M148 114 L182 54 M172 114 L138 54" stroke="#FFF7E8" strokeWidth="3.2" strokeLinecap="round" />
+        <circle cx="160" cy="86" r="3.5" fill={accent} />
+        <text x="160" y="172" textAnchor="middle" fill="rgba(255,255,255,0.78)" fontSize="10" fontWeight="700" letterSpacing="2">
+          HAIR • KERATIN • BRIDAL
+        </text>
+      </svg>
+    ),
+    boutique: (
+      <svg viewBox="0 0 320 220" className="art-svg" aria-hidden="true">
+        <rect x="16" y="16" width="288" height="188" rx="22" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" />
+        <path
+          d="M84 186 V96 C84 56 130 40 160 28 C190 40 236 56 236 96 V186 Z"
+          fill="rgba(201,154,73,0.13)"
+          stroke={accent}
+          strokeWidth="2.2"
+        />
+        <path
+          d="M112 186 V106 C112 78 142 66 160 56 C178 66 208 78 208 106 V186"
+          fill="none"
+          stroke="rgba(255,255,255,0.45)"
+          strokeWidth="1.4"
+          strokeDasharray="4 4"
+        />
+        <polygon points="160,82 178,108 160,134 142,108" fill="none" stroke="#F8E7C2" strokeWidth="2.2" />
+        <circle cx="160" cy="108" r="5" fill={accent} />
+        <text x="160" y="164" textAnchor="middle" fill="rgba(255,255,255,0.82)" fontSize="10" fontWeight="700" letterSpacing="2">
+          COUTURE LOOKBOOK
+        </text>
+      </svg>
+    ),
+    cafe: (
+      <svg viewBox="0 0 320 220" className="art-svg" aria-hidden="true">
+        <rect x="16" y="16" width="288" height="188" rx="22" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" />
+        <path d="M126 62 Q118 48 128 36 M158 58 Q150 44 160 32 M190 62 Q182 48 192 36" fill="none" stroke={accent} strokeWidth="2.8" strokeLinecap="round" />
+        <path d="M104 82 H214 V126 C214 152 190 166 159 166 C128 166 104 152 104 126 Z" fill="rgba(224,122,43,0.22)" stroke="#FFF0E2" strokeWidth="2.5" />
+        <path d="M214 92 H228 C240 92 244 102 244 110 C244 120 236 128 226 128 H214" fill="none" stroke="#FFF0E2" strokeWidth="2.5" />
+        <ellipse cx="159" cy="174" rx="68" ry="7" fill="rgba(255,255,255,0.24)" />
+        <text x="160" y="196" textAnchor="middle" fill="rgba(255,255,255,0.8)" fontSize="10" fontWeight="700" letterSpacing="2">
+          QR MENU • ZERO FEE ORDER
+        </text>
+      </svg>
+    ),
+    organic: (
+      <svg viewBox="0 0 320 220" className="art-svg" aria-hidden="true">
+        <rect x="16" y="16" width="288" height="188" rx="22" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" />
+        <path d="M160 156 C115 142 98 96 124 62 C156 70 176 102 160 156 Z" fill="rgba(212,136,42,0.28)" stroke="#D9F0DF" strokeWidth="2.2" />
+        <path d="M160 156 C205 142 222 96 196 62 C164 70 144 102 160 156 Z" fill="rgba(61,220,151,0.18)" stroke="#D9F0DF" strokeWidth="2.2" />
+        <line x1="160" y1="68" x2="160" y2="166" stroke={accent} strokeWidth="2.6" strokeLinecap="round" />
+        <circle cx="160" cy="52" r="8" fill={accent} />
+        <text x="160" y="186" textAnchor="middle" fill="rgba(255,255,255,0.82)" fontSize="10" fontWeight="700" letterSpacing="2">
+          VEDIC GHEE • ORGANIC STAPLES
+        </text>
+      </svg>
+    ),
+    clinic: (
+      <svg viewBox="0 0 320 220" className="art-svg" aria-hidden="true">
+        <rect x="16" y="16" width="288" height="188" rx="22" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" />
+        <path d="M160 36 L224 60 V112 C224 148 196 172 160 184 C124 172 96 148 96 112 V60 Z" fill="rgba(22,152,115,0.18)" stroke="#A7F3D0" strokeWidth="2.2" />
+        <path d="M108 110 H134 L146 84 L160 134 L174 98 L184 110 H212" fill="none" stroke="#3DDC97" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="160" y="198" textAnchor="middle" fill="rgba(255,255,255,0.82)" fontSize="10" fontWeight="700" letterSpacing="1.8">
+          HOME SAMPLE COLLECTION
+        </text>
+      </svg>
+    ),
+  };
+
+  return (
+    <div className="artwork-card">
+      {visuals[variant] || visuals.organic}
+      <div className="artwork-meta">
+        <div>
+          <span className="mono-label">Suggested Domain</span>
+          <strong>{business.domainIdea}</strong>
+        </div>
+        <span className="status-pill">Ready to Launch</span>
+      </div>
+    </div>
+  );
+}

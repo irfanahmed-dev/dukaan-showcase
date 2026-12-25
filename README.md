@@ -1,27 +1,16 @@
-# Dukaan Showcase — Verified Local Business Leads & Interactive Demos
+# Myrova Studio × Dukaan Showcase
 
-React + Vite web application featuring 5 verified Indian local businesses operating without standalone websites, complete with:
+Pro-level React + Vite showcase & outreach command center engineered by **Irfan Ahmed** ([Myrova Studio](https://hellomyrova.com)) for verified Indian local businesses operating without a standalone website.
 
-- **Pitch & Lead Command Center (`/`)**: Verified phone numbers, emails, addresses, observed digital gaps, Hinglish call scripts, and 1-click Call / WhatsApp / Email actions.
-- **Custom Interactive Demo Websites (`/#/demo/<slug>`)**: Bespoke mobile-first storefronts & booking portals with zero-commission WhatsApp ordering and slot booking.
+## Features
 
-## Included Businesses
+- **Outreach Command Center (`/`)**: Verified phone numbers, emails, domain suggestions, current gap vs demo fix comparison, city/search filters, Hinglish call scripts with 1-click copy, and a **GitHub Publish & WhatsApp Share Link Generator**.
+- **5 Branded Business Websites (`/#/demo/<slug>`)**: Bespoke hero vector artwork, scrolling trust marquee, interactive catalog/service filtering, 0%-commission WhatsApp Cart or Booking Slot form, Before vs After comparison, sample reviews layout, FAQ accordion, Google Maps directions, and creator launch CTA.
+- **GitHub Pages CI/CD Ready**: Automated deployment workflow at `.github/workflows/deploy.yml`.
 
-1. **Mumbai Hair Salon** — Salon & Grooming (Andheri West, Mumbai)
-2. **Queens Boutique 11** — Ethnic Wear & Pakistani Suits (Masjid Bandar, Mumbai)
-3. **Cafe Time (Eat Any Time)** — Cafe & Quick Bites (Uran, Navi Mumbai)
-4. **Wellbeing Organic** — Organic Kirana & Natural Groceries (Kavadiguda, Hyderabad)
-5. **Sanjeevni Diagnostics & Medicare Centre** — Diagnostics & Clinic (Karkardooma, Delhi)
-
-## Run Locally
+## Local Development & Build
 
 ```bash
 pnpm dev
-```
-
-## Build & Deploy to GitHub
-
-```bash
 pnpm build
-gh repo create dukaan-showcase --public --source=. --push
 ```

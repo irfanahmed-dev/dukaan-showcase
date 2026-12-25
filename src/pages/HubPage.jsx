@@ -1,13 +1,28 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MessageCircle, Copy, ExternalLink, Search, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  Phone,
+  Mail,
+  MessageCircle,
+  Copy,
+  ExternalLink,
+  Search,
+  Github,
+  ArrowRight,
+  CheckCircle2,
+} from "lucide-react";
 import { toast } from "sonner";
 import { BUSINESSES } from "@/data/businesses";
+import { CREATOR } from "@/data/creator";
+import { MyrovaLogo } from "@/components/MyrovaMark";
+import GitHubPublishModal from "@/components/GitHubPublishModal";
 
-/** Main Pitch & Demo Launcher Hub for calling and onboarding local dukaan leads. */
+/** Pro-level Pitch & Demo Command Center crafted by Irfan Ahmed (Myrova Studio). */
 export default function HubPage() {
   const [cityFilter, setCityFilter] = useState("All");
   const [query, setQuery] = useState("");
+  const [ghOpen, setGhOpen] = useState(false);
 
   const cities = useMemo(
     () => ["All", ...new Set(BUSINESSES.map((b) => b.city))],
@@ -31,25 +46,49 @@ export default function HubPage() {
   const copyPitch = async (text, name) => {
     try {
       await navigator.clipboard.writeText(text);
-      toast.success(`Call script copied for ${name}`);
+      toast.success(`Hinglish call script copied for ${name}`);
     } catch {
       toast.info("Clipboard blocked — select and copy script manually.");
     }
   };
 
   return (
-    <div className="hub-shell">
+    <div className="hub-shell grain">
       <div className="hub-container">
-        <header className="hub-hero">
+        <div className="hub-topbar">
+          <div className="hub-brand-row">
+            <MyrovaLogo />
+            <span className="creator-chip">Built by {CREATOR.name}</span>
+          </div>
+          <div className="hub-top-actions">
+            <button
+              type="button"
+              className="gh-trigger-btn"
+              onClick={() => setGhOpen(true)}
+            >
+              <Github size={15} /> GitHub Publish &amp; Share Links
+            </button>
+          </div>
+        </div>
+
+        <motion.header
+          className="hub-hero"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+        >
           <div>
             <span className="eyebrow">
-              <Sparkles size={13} /> Git-Connected React Demo Hub
+              {CREATOR.studio} × Verified Local Dukaan Outreach
             </span>
-            <h1>Local Dukaan Leads &amp; Live Website Demos</h1>
+            <h1>
+              5 Verified Shops. <span className="serif-italic">Pro Live Demos</span>{" "}
+              Ready to Pitch.
+            </h1>
             <p>
-              Verified Indian local businesses operating without a standalone website. Call or
-              WhatsApp them directly, understand their problems, and launch their custom live demo
-              to show exactly how their shop will look online.
+              Curated Indian businesses operating without a standalone website. Call
+              or WhatsApp the owner, walk through their current digital gaps, and
+              launch a custom branded demo built by <strong>{CREATOR.name}</strong>.
             </p>
           </div>
           <div className="hub-stats">
@@ -59,7 +98,7 @@ export default function HubPage() {
             </div>
             <div className="stat-tile">
               <strong>{BUSINESSES.length}</strong>
-              <span>Custom Live Demos</span>
+              <span>Branded Demos</span>
             </div>
             <div className="stat-tile">
               <strong>3 Metros</strong>
@@ -67,10 +106,10 @@ export default function HubPage() {
             </div>
             <div className="stat-tile">
               <strong>0% Fee</strong>
-              <span>Direct WhatsApp Flow</span>
+              <span>Direct WhatsApp</span>
             </div>
           </div>
-        </header>
+        </motion.header>
 
         <div className="hub-controls">
           <div className="pill-group">
@@ -99,10 +138,14 @@ export default function HubPage() {
 
         <main className="leads-grid">
           {filtered.map((b, idx) => (
-            <article
+            <motion.article
               key={b.slug}
               className="lead-card"
               style={{ "--card-accent": b.theme.accent }}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: idx * 0.05 }}
             >
               <div>
                 <div className="badge-row">
@@ -124,8 +167,8 @@ export default function HubPage() {
                   <a href={`mailto:${b.email}`}>{b.email}</a>
                 </div>
                 <div className="contact-row">
-                  <span className="label">Hours:</span>
-                  <span className="val">{b.hours}</span>
+                  <span className="label">Domain:</span>
+                  <span className="val mono-inline">{b.domainIdea}</span>
                 </div>
               </div>
 
@@ -140,13 +183,23 @@ export default function HubPage() {
                 </div>
               </div>
 
-              <div>
-                <div className="sec-label">Problems to Discuss on Call</div>
-                <ul className="problems-list">
-                  {b.problems.map((prob) => (
-                    <li key={prob}>{prob}</li>
-                  ))}
-                </ul>
+              <div className="mini-upgrade-strip">
+                <div>
+                  <span className="sec-label" style={{ color: "#f87171" }}>
+                    Current Gap
+                  </span>
+                  <p>{b.beforeAfter.before[0]}</p>
+                </div>
+                <ArrowRight size={14} className="arrow-sep" />
+                <div>
+                  <span className="sec-label" style={{ color: "#34d399" }}>
+                    Your Demo Fix
+                  </span>
+                  <p>
+                    <CheckCircle2 size={12} style={{ verticalAlign: "middle" }} />{" "}
+                    {b.beforeAfter.after[0]}
+                  </p>
+                </div>
               </div>
 
               <div className="pitch-box">
@@ -165,7 +218,7 @@ export default function HubPage() {
 
               <div className="card-actions">
                 <Link className="act-btn act-primary" to={`/demo/${b.slug}`}>
-                  <ExternalLink size={15} /> Open Live Interactive Demo →
+                  <ExternalLink size={15} /> Open Pro Website Demo →
                 </Link>
                 <a className="act-btn act-call" href={`tel:+${b.phoneRaw}`}>
                   <Phone size={15} /> Call Now
@@ -175,19 +228,49 @@ export default function HubPage() {
                   target="_blank"
                   rel="noreferrer"
                   href={`https://wa.me/${b.phoneRaw}?text=${encodeURIComponent(
-                    `Namaste ${b.name} team! Maine aapke business ke liye ek custom website demo banaya hai. Kya main aapko dikha sakta hoon?`
+                    `Namaste ${b.name} team! Main ${CREATOR.name} (${CREATOR.studio}) bol raha hoon. Maine aapke business ke liye ek custom website demo banaya hai. Kya main aapko dikha sakta hoon?`
                   )}`}
                 >
                   <MessageCircle size={15} /> WhatsApp
                 </a>
                 <a className="act-btn act-mail" href={`mailto:${b.email}`}>
-                  <Mail size={15} /> Email ({b.email})
+                  <Mail size={15} /> {b.email}
                 </a>
               </div>
-            </article>
+            </motion.article>
           ))}
         </main>
+
+        <footer className="hub-footer">
+          <div className="hub-footer-inner">
+            <div>
+              <MyrovaLogo compact />
+              <p className="hub-footer-note">
+                {CREATOR.tagline} • {CREATOR.city}
+              </p>
+            </div>
+            <div className="hub-footer-links">
+              <a href={`mailto:${CREATOR.email}`}>{CREATOR.email}</a>
+              <a
+                href={`https://wa.me/${CREATOR.whatsappRaw}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp {CREATOR.whatsappDisplay}
+              </a>
+            </div>
+          </div>
+          <div className="hub-watermark" aria-hidden="true">
+            Myrova
+          </div>
+        </footer>
       </div>
+
+      <GitHubPublishModal
+        open={ghOpen}
+        onClose={() => setGhOpen(false)}
+        businesses={BUSINESSES}
+      />
     </div>
   );
 }
