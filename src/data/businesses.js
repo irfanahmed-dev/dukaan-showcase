@@ -1,5 +1,164 @@
 export const BUSINESSES = [
   {
+    slug: "grab-a-sip-hyd",
+    artVariant: "grabasip",
+    domainIdea: "grabasip.in",
+    instagram: "https://www.instagram.com/grab_a_sip/",
+    instagramHandle: "@grab_a_sip",
+    name: "Grab A Sip",
+    tagline:
+      "Fresh Smoothies, Cold-Pressed Juices & Daily Fruit Boxes in Hyderabad",
+    category: "Smoothie, Juice Bar & Fruit Box",
+    city: "Hyderabad",
+    address:
+      "MP & MLA Colony, Yousufguda / Jubilee Hills Belt, Hyderabad, Telangana",
+    phoneDisplay: "+91 83281 16438",
+    phoneRaw: "918328116438",
+    email: "",
+    hours: "7:30 AM – 10:00 PM (Daily)",
+    currentPresence: [
+      "Instagram (@grab_a_sip • 2,110 followers)",
+      "WhatsApp Business (+91 83281 16438)",
+      "Facebook (Grab a sip) & Justdial / Magicpin",
+    ],
+    problems: [
+      "2,110+ Instagram followers (@grab_a_sip) have no direct website menu to browse smoothies, juices, or Fruit Box plans.",
+      "Food delivery apps charge 25–30% commission per cup/box, cutting into fresh-fruit margins.",
+      "No 1-tap weekly Fruit Box subscription or corporate/fitness group WhatsApp basket for Jubilee Hills & Madhapur customers.",
+    ],
+    beforeAfter: {
+      before: [
+        "No standalone website — Instagram DMs & WhatsApp only",
+        "25–30% aggregator commission on Swiggy/Zomato",
+        "Manual chat replies for Fruit Box prices & combos",
+      ],
+      after: [
+        "Tropical pineapple & botanical storefront (grabasip.in)",
+        "0% commission direct WhatsApp Fruit Box & Smoothie bag",
+        "Weekly Fruit Box subscription plans clearly showcased",
+      ],
+    },
+    pitchHinglish:
+      "Namaste! Main Irfan bol raha hoon Myrova Studio, Hyderabad se. Maine @grab_a_sip aur aapka WhatsApp Business profile dekha — aapke 2,100+ Instagram followers hain aur Smoothies + Fruit Box ka concept kaafi strong hai. Lekin abhi customers ke paas aapki apni website nahi hai jahan wo Fruit Box plans aur juices dekh kar bina kisi commission ke seedhe WhatsApp par order kar sakein. Maine aapke pineapple wreath branding ke saath ek complete demo banaya hai. Kya main link bhejoon?",
+    mode: "catalog",
+    theme: {
+      primary: "#16422C",
+      accent: "#F4A922",
+      accentSoft: "#FFF5DF",
+      bg: "#FBFBF6",
+      surface: "#FFFFFF",
+      text: "#15261D",
+      muted: "#576B60",
+      heroGradient: "linear-gradient(135deg, #103322 0%, #1C5438 58%, #2B7048 100%)",
+    },
+    heroBadge: "Jubilee Hills / Yousufguda, Hyderabad • 100% Fresh Fruit",
+    ctaLabel: "Order Fruit Box / Sip",
+    marqueeItems: [
+      "Zero Added Sugar Smoothies",
+      "Daily & Weekly Fruit Boxes",
+      "0% Delivery App Commission",
+      "Jubilee Hills & Madhapur",
+      "Direct WhatsApp Basket",
+    ],
+    highlights: [
+      {
+        title: "Daily & Weekly Fruit Boxes",
+        desc: "Convert one-time juice buyers into recurring morning Fruit Box subscribers.",
+      },
+      {
+        title: "0% Commission Ordering",
+        desc: "Take direct WhatsApp orders from 2,110+ Instagram followers without Swiggy/Zomato cuts.",
+      },
+      {
+        title: "Office & Gym Bulk Packs",
+        desc: "Built-in basket lets fitness lovers & offices order multiple juices & bowls in seconds.",
+      },
+    ],
+    itemsHeading: "Smoothies, Juices & Fruit Box Menu",
+    categories: [
+      "All",
+      "Fruit Boxes",
+      "Smoothies & Shakes",
+      "Cold-Pressed Juices",
+    ],
+    items: [
+      {
+        name: "Signature Fresh Cut Fruit Box",
+        category: "Fruit Boxes",
+        price: 169,
+        unit: "350g Seasonal Mix",
+        desc: "Hygienically packed watermelon, pineapple, papaya, apple, pomegranate & chia seeds.",
+        badge: "Bestseller",
+      },
+      {
+        name: "Weekly Morning Fruit Box Plan (6 Days)",
+        category: "Fruit Boxes",
+        price: 899,
+        unit: "Mon–Sat Delivery",
+        desc: "Daily rotating antioxidant fruit box delivered fresh for home, gym, or office desk.",
+        badge: "Save ₹115",
+      },
+      {
+        name: "Tropical Pineapple Mint Smoothie",
+        category: "Smoothies & Shakes",
+        price: 149,
+        unit: "350 ml • No Sugar",
+        desc: "Fresh golden pineapple blended with tender coconut water, mint & Greek yogurt.",
+        badge: "House Special",
+      },
+      {
+        name: "Berry Banana Protein Smoothie",
+        category: "Smoothies & Shakes",
+        price: 179,
+        unit: "350 ml • Post-Workout",
+        desc: "Mixed berries, ripe banana, rolled oats, honey & almond milk blend.",
+        badge: "Fitness Pick",
+      },
+      {
+        name: "ABC Glow Cold-Pressed Juice",
+        category: "Cold-Pressed Juices",
+        price: 129,
+        unit: "300 ml Bottle",
+        desc: "100% pure Apple, Beetroot & Carrot cold-pressed with a hint of ginger & lemon.",
+        badge: "Immunity",
+      },
+      {
+        name: "Green Detox Cucumber Kale Sip",
+        category: "Cold-Pressed Juices",
+        price: 139,
+        unit: "300 ml Bottle",
+        desc: "Refreshing green apple, cucumber, spinach, mint & lemon detox elixir.",
+        badge: "Zero Sugar",
+      },
+    ],
+    sampleReviews: [
+      {
+        author: "Ananya Verma",
+        tag: "Jubilee Hills",
+        text: "Love the Weekly Fruit Box plan! Super fresh cut fruits every morning and ordering via WhatsApp takes 15 seconds.",
+      },
+      {
+        author: "Siddharth Nair",
+        tag: "Yousufguda",
+        text: "Tropical Pineapple Mint Smoothie and ABC Juice are my post-gym staples — zero added sugar.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Are your smoothies and juices made with zero added refined sugar?",
+        a: "Yes! We use natural fruit sweetness, dates, or raw honey only when requested.",
+      },
+      {
+        q: "Can I subscribe to a Weekly or Monthly Fruit Box for office/gym?",
+        a: "Yes — add the Weekly Fruit Box Plan to your basket and mention your preferred morning delivery time in WhatsApp.",
+      },
+      {
+        q: "Which areas in Hyderabad do you deliver to?",
+        a: "Fast local delivery across Yousufguda, Jubilee Hills, Madhapur, and nearby neighborhoods.",
+      },
+    ],
+  },
+  {
     slug: "q8-salon-madhapur",
     artVariant: "q8salon",
     domainIdea: "q8salon.com (Upgraded)",

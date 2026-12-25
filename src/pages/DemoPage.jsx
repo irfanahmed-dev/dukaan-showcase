@@ -500,8 +500,12 @@ export default function DemoPage() {
               <h4>Direct Contact</h4>
               <p>
                 Phone: <a href={`tel:+${business.phoneRaw}`}>{business.phoneDisplay}</a>
-                <br />
-                Email: <a href={`mailto:${business.email}`}>{business.email}</a>
+                {business.email && (
+                  <>
+                    <br />
+                    Email: <a href={`mailto:${business.email}`}>{business.email}</a>
+                  </>
+                )}
                 {business.instagram && (
                   <>
                     <br />

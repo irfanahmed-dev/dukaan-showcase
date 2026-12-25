@@ -3,6 +3,30 @@ export default function BusinessArtwork({ variant, business }) {
   const accent = business.theme.accent;
 
   const visuals = {
+    grabasip: (
+      <svg viewBox="0 0 320 220" className="art-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="pineGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FFE082" />
+            <stop offset="100%" stopColor="#F4A922" />
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="288" height="188" rx="22" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)" />
+        <circle cx="160" cy="100" r="64" fill="#FCFBF5" stroke="#A7DFB9" strokeWidth="2.5" />
+        <circle cx="160" cy="100" r="56" fill="none" stroke="#629460" strokeWidth="1.5" strokeDasharray="5 4" />
+        <path d="M148 64 L160 44 L172 64 M140 68 L155 52 M180 68 L165 52" fill="none" stroke="#2D7A47" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+        <ellipse cx="160" cy="96" rx="22" ry="26" fill="url(#pineGold)" stroke="#9A6408" strokeWidth="2" />
+        <circle cx="152" cy="92" r="2.5" fill="#18261D" />
+        <circle cx="168" cy="92" r="2.5" fill="#18261D" />
+        <path d="M153 102 Q160 109 167 102" fill="none" stroke="#18261D" strokeWidth="2.2" strokeLinecap="round" />
+        <text x="160" y="140" textAnchor="middle" fill="#16422C" fontSize="10.5" fontWeight="800" letterSpacing="1.2">
+          GRAB A SIP
+        </text>
+        <text x="160" y="186" textAnchor="middle" fill="rgba(255,255,255,0.88)" fontSize="9.5" fontWeight="700" letterSpacing="1.6">
+          SMOOTHIES • JUICES • FRUIT BOX
+        </text>
+      </svg>
+    ),
     q8salon: (
       <svg viewBox="0 0 320 220" className="art-svg" aria-hidden="true">
         <defs>

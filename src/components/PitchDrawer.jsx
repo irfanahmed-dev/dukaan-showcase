@@ -85,9 +85,11 @@ export default function PitchDrawer({ business, open, onClose }) {
           >
             <MessageCircle size={15} /> WhatsApp
           </a>
-          <a className="act-btn act-mail" href={`mailto:${business.email}`}>
-            <Mail size={15} /> {business.email}
-          </a>
+          {business.email && (
+            <a className="act-btn act-mail" href={`mailto:${business.email}`}>
+              <Mail size={15} /> {business.email}
+            </a>
+          )}
         </div>
       </div>
     </div>

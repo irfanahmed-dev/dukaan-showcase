@@ -162,10 +162,20 @@ export default function HubPage() {
                   <span className="label">Phone:</span>
                   <a href={`tel:+${b.phoneRaw}`}>{b.phoneDisplay}</a>
                 </div>
-                <div className="contact-row">
-                  <span className="label">Email:</span>
-                  <a href={`mailto:${b.email}`}>{b.email}</a>
-                </div>
+                {b.email && (
+                  <div className="contact-row">
+                    <span className="label">Email:</span>
+                    <a href={`mailto:${b.email}`}>{b.email}</a>
+                  </div>
+                )}
+                {b.instagramHandle && (
+                  <div className="contact-row">
+                    <span className="label">Insta:</span>
+                    <a href={b.instagram} target="_blank" rel="noreferrer">
+                      {b.instagramHandle}
+                    </a>
+                  </div>
+                )}
                 <div className="contact-row">
                   <span className="label">Domain:</span>
                   <span className="val mono-inline">{b.domainIdea}</span>
@@ -233,9 +243,11 @@ export default function HubPage() {
                 >
                   <MessageCircle size={15} /> WhatsApp
                 </a>
-                <a className="act-btn act-mail" href={`mailto:${b.email}`}>
-                  <Mail size={15} /> {b.email}
-                </a>
+                {b.email && (
+                  <a className="act-btn act-mail" href={`mailto:${b.email}`}>
+                    <Mail size={15} /> {b.email}
+                  </a>
+                )}
               </div>
             </motion.article>
           ))}
