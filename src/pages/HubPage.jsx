@@ -82,27 +82,27 @@ export default function HubPage() {
               {CREATOR.studio} × Verified Local Dukaan Outreach
             </span>
             <h1>
-              5 Verified Shops. <span className="serif-italic">Pro Live Demos</span>{" "}
-              Ready to Pitch.
+              {BUSINESSES.length} Verified {BUSINESSES.length === 1 ? "Business" : "Shops"}.{" "}
+              <span className="serif-italic">Pro Live Demo</span> Ready to Pitch.
             </h1>
             <p>
-              Curated Indian businesses operating without a standalone website. Call
+              Verified local business operating without a standalone website. Call
               or WhatsApp the owner, walk through their current digital gaps, and
-              launch a custom branded demo built by <strong>{CREATOR.name}</strong>.
+              launch the custom branded demo built by <strong>{CREATOR.name}</strong>.
             </p>
           </div>
           <div className="hub-stats">
             <div className="stat-tile">
               <strong>{BUSINESSES.length}</strong>
-              <span>Verified Leads</span>
+              <span>Active Lead</span>
             </div>
             <div className="stat-tile">
               <strong>{BUSINESSES.length}</strong>
-              <span>Branded Demos</span>
+              <span>Branded Demo</span>
             </div>
             <div className="stat-tile">
-              <strong>3 Metros</strong>
-              <span>Mumbai, Delhi, Hyd</span>
+              <strong>{cities.length - 1 === 1 ? BUSINESSES[0]?.city : `${cities.length - 1} Metros`}</strong>
+              <span>Target Location</span>
             </div>
             <div className="stat-tile">
               <strong>0% Fee</strong>

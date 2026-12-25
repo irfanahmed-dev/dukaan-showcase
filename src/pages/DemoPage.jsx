@@ -138,7 +138,7 @@ export default function DemoPage() {
       <div className="demo-topbar">
         <div className="demo-topbar-left">
           <Link className="demo-back" to="/">
-            <ArrowLeft size={14} /> All 5 Demos
+            <ArrowLeft size={14} /> Outreach Hub
           </Link>
           <span className="creator-pill-top">
             <Sparkles size={12} /> Demo by <strong>{CREATOR.name}</strong> ({CREATOR.studio})
