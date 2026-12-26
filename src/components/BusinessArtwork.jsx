@@ -3,6 +3,29 @@ export default function BusinessArtwork({ variant, business }) {
   const accent = business.theme.accent;
 
   const visuals = {
+    sistersmuse: (
+      <svg viewBox="0 0 320 220" className="art-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="museRose" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#F9D5DD" />
+            <stop offset="100%" stopColor="#D48294" />
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="288" height="188" rx="22" fill="rgba(255,255,255,0.06)" stroke="rgba(249,213,221,0.28)" />
+        <circle cx="160" cy="100" r="64" fill="#FCF4EE" stroke="url(#museRose)" strokeWidth="2.6" />
+        <circle cx="160" cy="100" r="56" fill="none" stroke="rgba(184,74,98,0.28)" strokeWidth="1.2" strokeDasharray="3 3" />
+        <path d="M148 56 C138 66 138 82 146 92 C142 98 144 106 152 108 C156 110 164 108 168 100 C172 90 172 72 162 60" fill="none" stroke="#8C3B4E" strokeWidth="2.2" strokeLinecap="round" />
+        <text x="160" y="124" textAnchor="middle" fill="#2C161D" fontSize="14" fontWeight="700" fontStyle="italic" fontFamily="Georgia, serif">
+          Sister&apos;s Muse
+        </text>
+        <text x="160" y="140" textAnchor="middle" fill="#8C3B4E" fontSize="7.2" fontWeight="700" letterSpacing="1.4">
+          PREMIUM UNISEX SALON
+        </text>
+        <text x="160" y="186" textAnchor="middle" fill="rgba(255,255,255,0.88)" fontSize="9.5" fontWeight="700" letterSpacing="1.6">
+          NAILS • BEAUTY • SELF-CARE
+        </text>
+      </svg>
+    ),
     grabasip: (
       <svg viewBox="0 0 320 220" className="art-svg" aria-hidden="true">
         <defs>
