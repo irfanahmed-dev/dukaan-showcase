@@ -91,8 +91,8 @@ export default function GitHubPublishModal({ open, onClose, businesses }) {
           </strong>
           <div style={{ display: "grid", gap: "8px" }}>
             {businesses.map((b) => {
-              const demoUrl = `${pagesBase}/#/demo/${b.slug}`;
-              const waMsg = `Namaste ${b.name} team! Main ${CREATOR.name} (${CREATOR.studio}) bol raha hoon. Maine aapki shop ke liye ek live website demo banaya hai:\n${demoUrl}\n\nDekh kar batayein kaisa laga — aapke exact menu/rates ke hisaab se live kar denge.`;
+              const demoUrl = `${pagesBase}/?v=live#/demo/${b.slug}`;
+              const waMsg = `Namaste ${b.name} team! Main ${CREATOR.name} (${CREATOR.studio}) bol raha hoon. Maine aapki shop ke liye ek premium website demo banaya hai:\n${demoUrl}\n\nDekh kar batayein kaisa laga — aapke exact menu/rates ke hisaab se live kar denge.`;
               return (
                 <div className="gh-link-row" key={b.slug}>
                   <div>

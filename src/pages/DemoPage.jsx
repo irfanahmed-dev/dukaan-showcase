@@ -13,6 +13,8 @@ import {
   X as XIcon,
   Sparkles,
   MessageCircle,
+  Clock,
+  ShieldCheck,
 } from "lucide-react";
 import { toast } from "sonner";
 import { BUSINESSES } from "@/data/businesses";
@@ -22,7 +24,41 @@ import BusinessArtwork from "@/components/BusinessArtwork";
 import WhatsAppCart from "@/components/WhatsAppCart";
 import PitchDrawer from "@/components/PitchDrawer";
 
-/** Pro-level multi-section business website demo crafted by Irfan Ahmed (Myrova Studio). */
+/** Split package descriptions like "A + B + C" into structured inclusion pills when applicable. */
+function renderDescription(desc) {
+  if (desc.includes(" + ")) {
+    const parts = desc
+      .split(" + ")
+      .map((s) => s.replace(/\.$/, "").trim())
+      .filter(Boolean);
+    if (parts.length >= 2) {
+      return (
+        <ul className="inclusions-list">
+          {parts.map((p) => (
+            <li key={p}>
+              <Check size={12} /> <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      );
+    }
+  }
+  return <p className="item-desc">{desc}</p>;
+}
+
+/** Editorial split heading: bold display + italicized serif accent on last word. */
+function EditorialTitle({ name }) {
+  const words = name.split(" ");
+  if (words.length < 2) return <h1>{name}</h1>;
+  const last = words.pop();
+  return (
+    <h1>
+      {words.join(" ")} <span className="hero-serif-word">{last}</span>
+    </h1>
+  );
+}
+
+/** Agency-grade business website demo crafted by Irfan Ahmed (Myrova Studio). */
 export default function DemoPage() {
   const { slug } = useParams();
   const business = BUSINESSES.find((b) => b.slug === slug) || BUSINESSES[0];
@@ -136,24 +172,22 @@ export default function DemoPage() {
       }}
     >
       <div className="demo-topbar">
-        <div className="demo-topbar-left">
-          <Link className="demo-back" to="/">
-            <ArrowLeft size={14} /> Outreach Hub
-          </Link>
-          <span className="creator-pill-top">
-            <Sparkles size={12} /> Demo by <strong>{CREATOR.name}</strong> ({CREATOR.studio})
-          </span>
-        </div>
+        <Link className="demo-back" to="/">
+          <ArrowLeft size={13} /> Hub
+        </Link>
+        <span className="creator-pill-top">
+          <Sparkles size={11} /> {CREATOR.studio} • {CREATOR.name}
+        </span>
         <div className="demo-topbar-actions">
-          <button type="button" className="mini-btn" onClick={copyShareUrl}>
-            <Share2 size={13} /> Share Link
+          <button type="button" className="mini-btn" onClick={copyShareUrl} aria-label="Share Link">
+            <Share2 size={12} /> Share
           </button>
           <button
             type="button"
             className="mini-btn accent"
             onClick={() => setPitchOpen(true)}
           >
-            <MessageSquareText size={13} /> Call Pitch Notes
+            <MessageSquareText size={12} /> Pitch
           </button>
         </div>
       </div>
@@ -180,7 +214,9 @@ export default function DemoPage() {
         </div>
       </nav>
 
-      <section className="site-hero">
+      <section className="site-hero pro-hero">
+        <div className="hero-grid-bg" aria-hidden="true" />
+        <div className="hero-orb" aria-hidden="true" />
         <motion.div
           className="site-hero-inner"
           initial={{ opacity: 0, y: 16 }}
@@ -189,14 +225,24 @@ export default function DemoPage() {
         >
           <div>
             <span className="hero-chip">{business.heroBadge}</span>
-            <h1>{business.name}</h1>
-            <p>{business.tagline}</p>
+            <EditorialTitle name={business.name} />
+            <p className="hero-tagline">{business.tagline}</p>
+
+            <div className="hero-telemetry">
+              <span>
+                <Clock size={13} /> {business.hours}
+              </span>
+              <span>
+                <ShieldCheck size={13} /> 0% Commission Direct
+              </span>
+            </div>
+
             <div className="hero-btns">
               <a className="hero-btn-main" href="#catalog">
-                {business.ctaLabel}
+                {business.ctaLabel} →
               </a>
               <a className="hero-btn-alt" href={`tel:+${business.phoneRaw}`}>
-                Call Shop Directly
+                <Phone size={15} /> Call {primaryPhone}
               </a>
             </div>
           </div>
@@ -217,25 +263,35 @@ export default function DemoPage() {
 
       <main className="site-main">
         <section className="highlights-grid">
-          {business.highlights.map((h) => (
-            <div className="hl-card" key={h.title}>
-              <div className="hl-icon">✓</div>
+          {business.highlights.map((h, i) => (
+            <motion.div
+              className="hl-card pro-hl"
+              key={h.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: i * 0.06 }}
+            >
+              <div className="hl-top-row">
+                <div className="hl-icon">0{i + 1}</div>
+                <span className="hl-check">✓ Verified Flow</span>
+              </div>
               <h3>{h.title}</h3>
               <p>{h.desc}</p>
-            </div>
+            </motion.div>
           ))}
         </section>
 
         <section id="catalog">
           <div className="catalog-head">
             <div>
-              <span className="eyebrow-sm">Sample Interactive Catalog</span>
+              <span className="eyebrow-sm">Curated Interactive Menu</span>
               <h2>{business.itemsHeading}</h2>
             </div>
             <div className="catalog-tools">
               <input
                 type="search"
-                placeholder="Filter items..."
+                placeholder="Search services or packs..."
                 value={searchItem}
                 onChange={(e) => setSearchItem(e.target.value)}
                 className="catalog-search"
@@ -254,17 +310,26 @@ export default function DemoPage() {
           </div>
 
           <div className="items-grid">
-            {filteredItems.map((item) => {
+            {filteredItems.map((item, cardIdx) => {
               const idx = business.items.indexOf(item);
               const qty = cart[idx] || 0;
               return (
-                <article className="item-card" key={item.name}>
+                <motion.article
+                  className="item-card pro-item"
+                  key={item.name}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: Math.min(cardIdx * 0.04, 0.2) }}
+                >
                   <div className="item-top">
-                    <span className="item-cat">{item.category}</span>
+                    <span className="item-cat">
+                      {String(idx + 1).padStart(2, "0")} • {item.category}
+                    </span>
                     {item.badge && <span className="item-badge">{item.badge}</span>}
                   </div>
                   <h3>{item.name}</h3>
-                  <p className="item-desc">{item.desc}</p>
+                  {renderDescription(item.desc)}
                   <div className="item-foot">
                     <div>
                       <div className="price">₹{item.price.toLocaleString("en-IN")}</div>
@@ -298,7 +363,7 @@ export default function DemoPage() {
                       </div>
                     )}
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>
@@ -306,10 +371,10 @@ export default function DemoPage() {
 
         {business.mode === "booking" && (
           <section id="booking-section" className="booking-panel">
-            <span className="eyebrow-sm">Instant WhatsApp Slot</span>
+            <span className="eyebrow-sm">Instant WhatsApp Concierge</span>
             <h2>Book Your Visit at {business.name}</h2>
             <p style={{ fontSize: "14px", color: "var(--muted)", marginTop: "4px" }}>
-              Confirm your preferred slot directly on WhatsApp — zero app login required.
+              Select your service and preferred slot — confirmation opens directly in WhatsApp.
             </p>
             <form className="booking-form" onSubmit={handleBookingSubmit}>
               <div className="field">
@@ -380,7 +445,7 @@ export default function DemoPage() {
                 <input
                   id="bkNotes"
                   type="text"
-                  placeholder="Home visit address or preference"
+                  placeholder="Preferred stylist, nail art note, or home visit address"
                   value={bkNotes}
                   onChange={(e) => setBkNotes(e.target.value)}
                 />
@@ -394,7 +459,7 @@ export default function DemoPage() {
 
         <section className="compare-section">
           <div className="compare-head">
-            <span className="eyebrow-sm">Why Upgrade Your Dukaan Online</span>
+            <span className="eyebrow-sm">Digital Transformation</span>
             <h2>Before vs After This Custom Website</h2>
           </div>
           <div className="compare-grid">
@@ -424,7 +489,7 @@ export default function DemoPage() {
         <section className="reviews-section">
           <div className="compare-head">
             <span className="eyebrow-sm">Sample Customer Reviews Layout</span>
-            <h2>Trusted by {business.city} Regulars</h2>
+            <h2>Loved by {business.city} Clients</h2>
           </div>
           <div className="reviews-grid">
             {business.sampleReviews.map((rev) => (
@@ -445,7 +510,7 @@ export default function DemoPage() {
 
         <section className="faq-section">
           <div className="compare-head">
-            <span className="eyebrow-sm">Customer Questions</span>
+            <span className="eyebrow-sm">Client Guide</span>
             <h2>Frequently Asked Questions</h2>
           </div>
           <div className="faq-list">
@@ -525,10 +590,10 @@ export default function DemoPage() {
             <MyrovaLogo compact />
             <div>
               <strong>
-                Demo Website Designed &amp; Engineered by {CREATOR.name}
+                Handcrafted by {CREATOR.name} • {CREATOR.studio}
               </strong>
               <p>
-                Want this customized with your real shop photos, menu &amp;{" "}
+                Ready to launch this live with your photos, custom menu &amp;{" "}
                 <code>{business.domainIdea}</code> domain?
               </p>
             </div>
