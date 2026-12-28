@@ -94,15 +94,15 @@ export default function HubPage() {
           <div className="hub-stats">
             <div className="stat-tile">
               <strong>{BUSINESSES.length}</strong>
-              <span>Active Leads</span>
+              <span>Active Lead</span>
             </div>
             <div className="stat-tile">
               <strong>{BUSINESSES.length}</strong>
-              <span>Branded Demos</span>
+              <span>Branded Demo</span>
             </div>
             <div className="stat-tile">
-              <strong>{cities.length - 1 === 1 ? BUSINESSES[0]?.city : `${cities.length - 1} Cities`}</strong>
-              <span>Hyderabad &amp; Delhi</span>
+              <strong>{BUSINESSES[0]?.city || "Hyderabad"}</strong>
+              <span>Masjid Banda, Gachibowli</span>
             </div>
             <div className="stat-tile">
               <strong>0% Fee</strong>
