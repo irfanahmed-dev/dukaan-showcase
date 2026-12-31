@@ -69,11 +69,20 @@ export default function DemoPage() {
   const [pitchOpen, setPitchOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
 
-  const [bkService, setBkService] = useState(
-    `${business.items[0].name} (₹${business.items[0].price})`
-  );
+  const defaultSlots = [
+    "Morning (10 AM – 1 PM)",
+    "Afternoon (1 PM – 5 PM)",
+    "Evening (5 PM – 8:30 PM)",
+    "Late Evening (8:30 PM – 11 PM)",
+  ];
+  const timeSlots = business.timeSlots || defaultSlots;
+
+  const formatServiceLabel = (it) =>
+    `${it.name} (${it.price === 0 ? "Free" : `₹${it.price}`})`;
+
+  const [bkService, setBkService] = useState(formatServiceLabel(business.items[0]));
   const [bkDate, setBkDate] = useState(() => new Date().toISOString().split("T")[0]);
-  const [bkTime, setBkTime] = useState("Morning (10 AM – 1 PM)");
+  const [bkTime, setBkTime] = useState(timeSlots[0]);
   const [bkName, setBkName] = useState("");
   const [bkPhone, setBkPhone] = useState("");
   const [bkNotes, setBkNotes] = useState("");
@@ -84,7 +93,8 @@ export default function DemoPage() {
     setCart({});
     setPitchOpen(false);
     setOpenFaq(0);
-    setBkService(`${business.items[0].name} (₹${business.items[0].price})`);
+    setBkService(formatServiceLabel(business.items[0]));
+    setBkTime((business.timeSlots || defaultSlots)[0]);
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [business]);
 
@@ -122,7 +132,7 @@ export default function DemoPage() {
   };
 
   const handleSelectService = (item) => {
-    setBkService(`${item.name} (₹${item.price})`);
+    setBkService(formatServiceLabel(item));
     document.getElementById("booking-section")?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -332,7 +342,9 @@ export default function DemoPage() {
                   {renderDescription(item.desc)}
                   <div className="item-foot">
                     <div>
-                      <div className="price">₹{item.price.toLocaleString("en-IN")}</div>
+                      <div className="price">
+                        {item.price === 0 ? "Free" : `₹${item.price.toLocaleString("en-IN")}`}
+                      </div>
                       <div className="unit">{item.unit}</div>
                     </div>
                     {business.mode === "booking" ? (
@@ -372,9 +384,10 @@ export default function DemoPage() {
         {business.mode === "booking" && (
           <section id="booking-section" className="booking-panel">
             <span className="eyebrow-sm">Instant WhatsApp Concierge</span>
-            <h2>Book Your Visit at {business.name}</h2>
+            <h2>{business.bookingHeading || `Book Your Visit at ${business.name}`}</h2>
             <p style={{ fontSize: "14px", color: "var(--muted)", marginTop: "4px" }}>
-              Select your service and preferred slot — confirmation opens directly in WhatsApp.
+              {business.bookingSub ||
+                "Select your service and preferred slot — confirmation opens directly in WhatsApp."}
             </p>
             <form className="booking-form" onSubmit={handleBookingSubmit}>
               <div className="field">
@@ -385,8 +398,8 @@ export default function DemoPage() {
                   onChange={(e) => setBkService(e.target.value)}
                 >
                   {business.items.map((it) => (
-                    <option key={it.name} value={`${it.name} (₹${it.price})`}>
-                      {it.name} — ₹{it.price.toLocaleString("en-IN")}
+                    <option key={it.name} value={formatServiceLabel(it)}>
+                      {it.name} — {it.price === 0 ? "Free" : `₹${it.price.toLocaleString("en-IN")}`}
                     </option>
                   ))}
                 </select>
@@ -409,10 +422,9 @@ export default function DemoPage() {
                     value={bkTime}
                     onChange={(e) => setBkTime(e.target.value)}
                   >
-                    <option>Morning (10 AM – 1 PM)</option>
-                    <option>Afternoon (1 PM – 5 PM)</option>
-                    <option>Evening (5 PM – 8:30 PM)</option>
-                    <option>Late Evening (8:30 PM – 11 PM)</option>
+                    {timeSlots.map((slot) => (
+                      <option key={slot}>{slot}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -445,7 +457,10 @@ export default function DemoPage() {
                 <input
                   id="bkNotes"
                   type="text"
-                  placeholder="Preferred stylist, nail art note, or home visit address"
+                  placeholder={
+                    business.notesPlaceholder ||
+                    "Car model, service requirement, or preferred timing note"
+                  }
                   value={bkNotes}
                   onChange={(e) => setBkNotes(e.target.value)}
                 />

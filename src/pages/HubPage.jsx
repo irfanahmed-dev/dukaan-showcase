@@ -83,26 +83,26 @@ export default function HubPage() {
             </span>
             <h1>
               {BUSINESSES.length} Verified {BUSINESSES.length === 1 ? "Business" : "Shops"}.{" "}
-              <span className="serif-italic">Pro Live Demo</span> Ready to Pitch.
+              <span className="serif-italic">Pro Live {BUSINESSES.length === 1 ? "Demo" : "Demos"}</span> Ready to Pitch.
             </h1>
             <p>
-              Verified local business operating without a standalone website. Call
+              Verified local {BUSINESSES.length === 1 ? "business" : "businesses"} operating without a standalone website. Call
               or WhatsApp the owner, walk through their current digital gaps, and
-              launch the custom branded demo built by <strong>{CREATOR.name}</strong>.
+              launch the custom branded {BUSINESSES.length === 1 ? "demo" : "demos"} built by <strong>{CREATOR.name}</strong>.
             </p>
           </div>
           <div className="hub-stats">
             <div className="stat-tile">
               <strong>{BUSINESSES.length}</strong>
-              <span>Active Lead</span>
+              <span>{BUSINESSES.length === 1 ? "Active Lead" : "Active Leads"}</span>
             </div>
             <div className="stat-tile">
               <strong>{BUSINESSES.length}</strong>
-              <span>Branded Demo</span>
+              <span>{BUSINESSES.length === 1 ? "Branded Demo" : "Branded Demos"}</span>
             </div>
             <div className="stat-tile">
               <strong>{BUSINESSES[0]?.city || "Hyderabad"}</strong>
-              <span>Masjid Banda, Gachibowli</span>
+              <span>Kondapur &amp; Gachibowli</span>
             </div>
             <div className="stat-tile">
               <strong>0% Fee</strong>

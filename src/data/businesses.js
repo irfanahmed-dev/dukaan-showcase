@@ -1,5 +1,175 @@
 export const BUSINESSES = [
   {
+    slug: "iron-kingdom-gym",
+    artVariant: "gym",
+    domainIdea: "ironkingdomgym.in",
+    name: "Iron Kingdom Gym",
+    tagline:
+      "3-Floor Strength, Cardio & Personal Training Arena on Masjid Banda Road, Kondapur",
+    category: "3-Floor Gym & Fitness",
+    city: "Hyderabad",
+    address:
+      "2nd, 3rd & 4th Floor, Moon Elite Building, Masjid Banda Rd (Opp. Burfi Ghar, above Green Trends), Sri Ram Nagar, Kondapur, Hyderabad, Telangana 500084",
+    phoneDisplay: "+91 90004 20202",
+    phoneRaw: "919000420202",
+    email: "",
+    instagram: "https://www.instagram.com/ironkingdomgym_kondapur/",
+    instagramHandle: "@ironkingdomgym_kondapur",
+    hours: "6:00 AM – 10:00 PM (Mon – Sun)",
+    currentPresence: [
+      "Instagram (@ironkingdomgym_kondapur) & Linktree",
+      "Listed on Justdial, Magicpin & Yoactiv",
+      "No standalone website or membership rate card",
+    ],
+    problems: [
+      "A 3-floor flagship gym relies only on Instagram, Linktree, and directory pages — zero branded website on Google Search.",
+      "High-intent IT professionals comparing ₹12k–₹20k annual plans or personal training in Kondapur see competitor websites first.",
+      "No direct WhatsApp Free Trial or Gym Tour booking flow to capture leads 24/7.",
+    ],
+    beforeAfter: {
+      before: [
+        "Only Instagram, Linktree & Justdial cards",
+        "No online 3-floor showcase or plan comparison",
+        "No 1-tap WhatsApp Free Trial pass booking",
+      ],
+      after: [
+        "Bold flagship fitness brand website",
+        "Clear Annual, PT & Transformation plans",
+        "Instant Free Trial booking to +91 90004 20202",
+      ],
+    },
+    pitchHinglish:
+      "Namaste! Main Irfan bol raha hoon Myrova Studio, Hyderabad se. Maine Masjid Banda Road par Iron Kingdom Gym ka Instagram aur listing dekha — aapka 3-floor ka itna bada gym hai, lekin abhi aap sirf Linktree aur Justdial par dikh rahe hain. Jo Kondapur ka customer ₹12k–₹20k ki yearly membership ya personal training lena chahta hai, woh Google par aapki site, plans aur trial booking dekhna chahta hai. Maine aapke gym ke liye ek sample website demo banaya hai — kya main link WhatsApp par bhejoon?",
+    mode: "booking",
+    theme: {
+      primary: "#09090B",
+      accent: "#EF4444",
+      accentSoft: "#FEE2E2",
+      bg: "#F6F6F7",
+      surface: "#FFFFFF",
+      text: "#111216",
+      muted: "#525866",
+      heroGradient: "linear-gradient(135deg, #09090B 0%, #1C0D10 56%, #331116 100%)",
+    },
+    heroBadge: "Masjid Banda Rd, Kondapur • 3-Floor Strength & Cardio Arena",
+    ctaLabel: "Book Free Trial",
+    bookingHeading: "Book Your Free Trial & 3-Floor Tour",
+    bookingSub:
+      "Pick a plan or free trial pass and choose your preferred workout window — confirmation opens directly in WhatsApp.",
+    timeSlots: [
+      "Early Morning (6 AM – 9 AM)",
+      "Mid-Morning (9 AM – 12 PM)",
+      "Afternoon (12 PM – 5 PM)",
+      "Evening Peak (5 PM – 8 PM)",
+      "Late Evening (8 PM – 10 PM)",
+    ],
+    notesPlaceholder: "Fitness goal (fat loss, muscle gain, PT) or preferred floor tour time",
+    marqueeItems: [
+      "3 Dedicated Training Floors",
+      "Modern Strength & Cardio Zone",
+      "Certified Personal Trainers",
+      "Weight Management & Nutrition",
+      "Open Daily 6 AM – 10 PM",
+    ],
+    highlights: [
+      {
+        title: "3-Floor Flagship Positioning",
+        desc: "Showcase strength, free weights, cardio & transformation zones like a premier Hyderabad fitness destination.",
+      },
+      {
+        title: "Kondapur IT Hub SEO",
+        desc: "Built to capture local searches like 'best gym near Masjid Banda / Sri Ram Nagar / Kondapur'.",
+      },
+      {
+        title: "Instant Free Trial Leads",
+        desc: "Prospects pick a plan, goal & batch timing and send straight to +91 90004 20202 on WhatsApp.",
+      },
+    ],
+    itemsHeading: "Memberships, Personal Training & Trial Passes",
+    categories: [
+      "All",
+      "Memberships",
+      "Personal Training",
+      "Trial & Transformation",
+    ],
+    items: [
+      {
+        name: "1-Day Free Trial & Floor Tour",
+        category: "Trial & Transformation",
+        price: 0,
+        unit: "Guided 3-Floor Walkthrough",
+        desc: "Full access to strength & cardio floors + trainer assessment + custom workout plan overview.",
+        badge: "Start Here",
+      },
+      {
+        name: "Monthly Strength + Cardio",
+        category: "Memberships",
+        price: 2500,
+        unit: "Sample Demo Rate / Month",
+        desc: "Unlimited 3-floor gym access + free weights & machines + locker & hygiene floor maintenance.",
+        badge: "Flexible",
+      },
+      {
+        name: "Quarterly Membership",
+        category: "Memberships",
+        price: 6500,
+        unit: "Sample Demo Rate / 3 Months",
+        desc: "All-day access (6 AM – 10 PM) + beginner orientation + monthly body-composition check.",
+        badge: "Popular",
+      },
+      {
+        name: "Annual Flagship Membership",
+        category: "Memberships",
+        price: 15999,
+        unit: "Sample Demo Rate / Year",
+        desc: "Best value 12-month access + personalized workout regimen + basic nutrition guidance.",
+        badge: "Best Value",
+      },
+      {
+        name: "1-on-1 Personal Training",
+        category: "Personal Training",
+        price: 12000,
+        unit: "Sample Demo Rate / 12–16 Sessions",
+        desc: "Certified dedicated trainer + form & progressive overload tracking + custom diet chart.",
+        badge: "Premium",
+      },
+      {
+        name: "90-Day Body Transformation",
+        category: "Trial & Transformation",
+        price: 29999,
+        unit: "Sample Demo Rate / 12 Weeks",
+        desc: "Structured fat-loss or muscle-gain plan + weekly check-ins + tailored macro nutrition support.",
+        badge: "Signature",
+      },
+    ],
+    sampleReviews: [
+      {
+        author: "Karthik Reddy",
+        tag: "Masjid Banda, Kondapur",
+        text: "Clean 3-floor setup with solid modern machines and supportive trainers — seeing plans clearly online makes joining effortless.",
+      },
+      {
+        author: "Sneha Rao",
+        tag: "Sri Ram Nagar, Kondapur",
+        text: "Motivating workout atmosphere and practical nutrition guidance. Booking a morning trial slot on WhatsApp took seconds.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Are the prices shown here final Iron Kingdom Gym rates?",
+        a: "These are sample demo estimates. Book a free trial slot via WhatsApp to get current membership offers and seasonal discounts directly from the front desk.",
+      },
+      {
+        q: "What are the gym timings?",
+        a: "Open Monday to Sunday, 6:00 AM to 10:00 PM at Moon Elite Building, Masjid Banda Road, Kondapur.",
+      },
+      {
+        q: "Do beginners get trainer support and diet guidance?",
+        a: "Yes — certified instructors guide floor workouts, weight management plans, and nutrition advice, with optional 1-on-1 Personal Training.",
+      },
+    ],
+  },
+  {
     slug: "mallikarujana-car-wash",
     artVariant: "cardetailing",
     domainIdea: "mallikarujanacarwash.in",
